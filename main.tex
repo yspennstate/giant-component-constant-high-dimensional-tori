@@ -1,0 +1,498 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[The constant in the supercritical torus problem]{The constant in the supercritical giant-component problem for percolation on high-dimensional tori}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Open Problem 13.2 of Heydenreich and van der Hofstad asks to prove that for bond percolation on the torus $\Z_n^d$, $d>6$, at $p=p_c(\T_{n,d};\lambda)(1+\varepsilon)$ with $\varepsilon=o(1)$ and $\varepsilon\gg V^{-1/3}$, the largest cluster satisfies $|C_1|/(\varepsilon V)\to c$ and the second largest $|C_2|/(\varepsilon V)\to0$ in probability, and to verify that $c$ is the right derivative of $\theta$ at $p_c(\Z^d)$. We show, in every dimension $d\ge2$ and for nearest-neighbour and spread-out tori, that if the first limit holds for all such sequences, or only for all such sequences above an arbitrary threshold $a_n\to0$, then $\theta(p_c)=0$, $\theta$ is right-differentiable at $p_c=p_c(\Z^d)$, and $c=p_c\,\theta'_+(p_c)$. Since $c\ge1$ and $p_c<1$, the constant is never $\theta'_+(p_c)$ itself. Conversely, there is a threshold $a_n\to0$ above which $|C_2|=o(\varepsilon V)$ holds and the first limit holds if and only if $\theta(p_c)=0$ and $\theta'_+(p_c)$ exists. Combined with the theorem of Blanc-Renaudie and Nachmias near the scaling window, Open Problem 13.2 in high dimensions is equivalent to the identity $\theta'_+(p_c)=2/(\mathsf A_1\mathsf A_2)$, where $\mathsf A_1,\mathsf A_2$ are their subcritical susceptibility amplitudes, together with the concentration statements in an intermediate range of $\varepsilon$. Existence of $\theta'_+(p_c)$ and the intermediate range remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Let $d\ge2$. We consider two finite-range edge sets on $\Z^d$: the nearest-neighbour edges $\{x,x\pm e_i\}$, and, for an integer $L\ge1$, the spread-out edges $\{x,y\}$ with $0<\|x-y\|_\infty\le L$. Write $\cN\subset\Z^d\setminus\{0\}$ for the corresponding finite symmetric set of steps, $\ell=\max_{e\in\cN}\|e\|_\infty$ (so $\ell=1$ or $\ell=L$), and $G$ for the Cayley graph of $\Z^d$ with steps $\cN$. For $n>2\ell$ the torus $\T_n$ is the quotient $G/n\Z^d$: its vertex set is $\Z^d/n\Z^d$, of size $V=n^d$, and $\{\bar x,\bar x+\bar e\}$ is an edge for $e\in\cN$. In the nearest-neighbour case $\T_n$ is the torus $\T_{n,d}$ of~\cite{HvdH17}. Bond percolation with parameter $p$ keeps each edge independently with probability $p$; we write $\Pb_p$ for its law (on $G$ or on $\T_n$), $C_1,C_2$ for the largest and second largest clusters of $\T_n$ (ties broken by any fixed rule), $\theta(p)=\Pb_p(o\leftrightarrow\infty)$ for the percolation probability of $G$, and $p_0=p_c(G)=p_c(\Z^d)$ for its critical point. Since $G$ contains the square lattice $\Z^2\times\{0\}$, $p_0\le\frac12$~\cite{Kes80}, and $p_0\ge1/(|\cN|-1)>0$.
+
+Fix $\lambda>0$. Following Borgs, Chayes, van der Hofstad, Slade and Spencer~\cite{BCHSS05a}, the torus critical value $q_n=p_c(\T_n;\lambda)$ is the unique solution of
+\begin{equation}\label{eq:qn}
+ \chi_{\T}(q_n):=\E_{q_n}|C(o)|=\lambda V^{1/3},
+\end{equation}
+which exists once $1<\lambda V^{1/3}<V$, because $\chi_{\T}$ is a strictly increasing polynomial with $\chi_{\T}(0)=1$ and $\chi_{\T}(1)=V$~\cite[(13.3.1)]{HvdH17}. Heydenreich and van der Hofstad pose the following question~\cite[Open Problem~13.2, (13.3.35), p.~168]{HvdH17}: \emph{Fix $\T_{n,d}$ with $d>6$ and let $n\to\infty$. Prove that, for $p=p_c(\T_{n,d};\lambda)(1+\varepsilon)$ with $\varepsilon=o(1)$ but $\varepsilon\gg V^{-1/3}$, there exists $c>0$ such that}
+\begin{equation}\label{eq:OP}
+ \frac{|C_1|}{\varepsilon V}\xrightarrow{\ \Pb\ }c,\qquad \frac{|C_2|}{\varepsilon V}\xrightarrow{\ \Pb\ }0.
+\end{equation}
+\emph{Verify that $c$ is indeed the right-derivative of $\theta(p)$ at $p=p_c(\Z^d)$.}
+
+We call a family $(\varepsilon_n)_{n\in I}$, indexed by an infinite set $I\subseteq\mathbb N$, \emph{admissible} if $\varepsilon_n>0$, $\varepsilon_n\to0$ and $\varepsilon_nV^{1/3}\to\infty$ as $n\to\infty$ in $I$. Statements such as ``$|C_1|/(\varepsilon_nV)\to c$ in probability'' refer to $\Pb_{q_n(1+\varepsilon_n)}$ on $\T_n$, $n\in I$; this measure is defined for all large $n$ because $q_n\to p_0<1$ (Lemma~\ref{lem:qn}). Requiring convergence for all admissible families or only for those indexed by $I=\mathbb N$ is the same: a family on $I$ extends to one on $\mathbb N$ (for instance by $\varepsilon_n=V^{-1/6}+a_n$ off $I$, when a lower bound $\varepsilon_n\ge a_n$ with $a_n\to0$ is imposed), and convergence along $\mathbb N$ implies convergence along $I$.
+
+\subsection{Results}
+The first theorem shows that the conjectured law, even when it is assumed only in an arbitrary outer part of the range, determines the constant.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, consider the nearest-neighbour or a spread-out torus, fix $\lambda>0$, and let $a_n\ge0$ with $a_n\to0$. Suppose there is $c\in[0,\infty)$ such that $|C_1|/(\varepsilon_nV)\to c$ in probability for every admissible family with $\varepsilon_n\ge a_n$ for all $n\in I$. Then $\theta(p_0)=0$, the right derivative $\theta'_+(p_0)=\lim_{h\downarrow0}\theta(p_0+h)/h$ exists, and
+\[
+ \theta'_+(p_0)=\frac{c}{p_0}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:constant}
+Under the hypothesis of Theorem~\ref{thm:main},
+\[
+ c=p_0\,\theta'_+(p_0)\ \ge\ \frac{p_0}{(1-p_0)\log\frac1{1-p_0}}\ \ge\ 1 .
+\]
+In particular $0<c<\theta'_+(p_0)$, so the constant in~\eqref{eq:OP} is never $\theta'_+(p_0)$. The constant is the right derivative at $\varepsilon=0$ of $\varepsilon\mapsto\theta(p_c(\Z^d)(1+\varepsilon))$.
+\end{corollary}
+
+The lower bound in Corollary~\ref{cor:constant} increases from $1$ (as $p_0\downarrow0$) to $1/\log2\approx1.4427$ (at $p_0=\frac12$) as $p_0$ runs over $(0,\frac12]$. For nearest-neighbour percolation on $\Z^d$, the mean-field bound $\theta(p)\ge(p-p_0)/(p(1-p_0))$ for $p>p_0$~\cite[Theorem~1.1(2)]{DCT16b} gives the stronger bound $c\ge1/(1-p_0)$, because $\log\frac1{1-p_0}>p_0$. For $d<6$ one expects $\theta(p_c+h)/h\to\infty$, in which case Theorem~\ref{thm:main} shows that its hypothesis fails for every $a_n\to0$.
+
+The hypothesis of Theorem~\ref{thm:main} uses one constant $c$ for all families, while~\eqref{eq:OP} reads ``there exists $c>0$''. Remark~\ref{rem:quantifiers} shows that the two readings are equivalent. The next theorem gives a converse in an outer range.
+
+\begin{theorem}\label{thm:outer}
+Let $d\ge2$, consider the nearest-neighbour or a spread-out torus, and fix $\lambda>0$. There is a sequence $a_n\to0$ such that for every admissible family with $\varepsilon_n\ge a_n$, writing $p_n=q_n(1+\varepsilon_n)$,
+\[
+ \frac{|C_1|/V-\theta(p_n)}{\varepsilon_n}\xrightarrow{\ \Pb\ }0,\qquad \frac{|C_2|}{\varepsilon_nV}\xrightarrow{\ \Pb\ }0 .
+\]
+Consequently the second limit in~\eqref{eq:OP} holds for every such family, and the following are equivalent:
+\begin{enumerate}
+\item[(i)] there is $c\in[0,\infty)$ with $|C_1|/(\varepsilon_nV)\to c$ in probability for every admissible family with $\varepsilon_n\ge a_n$;
+\item[(ii)] $\theta(p_0)=0$ and $\theta'_+(p_0)$ exists.
+\end{enumerate}
+If they hold, then $c=p_0\theta'_+(p_0)$.
+\end{theorem}
+
+Near the scaling window the law~\eqref{eq:OP} is a theorem of Blanc-Renaudie and Nachmias~\cite{BN25}. Their setting, called \emph{high dimensions} below, is the nearest-neighbour torus with $d$ larger than a constant, or a spread-out torus with $d>6$ and $L$ larger than a constant depending on $d$. Let $\mathsf A_1,\mathsf A_2\in(0,\infty)$ be the constants of~\cite[Theorem~1.5]{BN25} (denoted $\mathbf C_1,\mathbf C_2$ there): as $p\uparrow p_c(\Z^d)$, $\chi_{\Z}(p)=(\mathsf A_1+o(1))(p_c-p)^{-1}$ and $\E_p|C^{\Z}(o)|^2=(\mathsf A_2+o(1))\chi_{\Z}(p)^3$.
+
+\begin{corollary}\label{cor:BN}
+In high dimensions:
+\begin{enumerate}
+\item[(a)] there is $b_n\to\infty$ such that both limits in~\eqref{eq:OP} hold with $c=2p_0/(\mathsf A_1\mathsf A_2)$ for every admissible family with $\varepsilon_nV^{1/3}\le b_n$;
+\item[(b)] if the first limit in~\eqref{eq:OP} holds with a constant $c$ for every admissible family, then $c=2p_0/(\mathsf A_1\mathsf A_2)$ and $\theta'_+(p_0)=2/(\mathsf A_1\mathsf A_2)$;
+\item[(c)] with $a_n$ from Theorem~\ref{thm:outer} and $b_n$ from (a), Open Problem~13.2, in the form ``\eqref{eq:OP} holds with one constant $c$ for every admissible family'', is equivalent to the conjunction of: $\theta'_+(p_0)$ exists and equals $2/(\mathsf A_1\mathsf A_2)$; and~\eqref{eq:OP} holds with $c=2p_0/(\mathsf A_1\mathsf A_2)$ for every admissible family with $b_nV^{-1/3}<\varepsilon_n<a_n$ for all $n\in I$.
+\end{enumerate}
+\end{corollary}
+
+So Open Problem~13.2, with its constant corrected, splits into a question about the infinite lattice, the identity $\theta'_+(p_c)=2/(\mathsf A_1\mathsf A_2)$, and a question about the torus in an intermediate range whose endpoints $b_nV^{-1/3}$ and $a_n$ are not explicit. For Galton--Watson trees both sides of this identity agree (Remark~\ref{rem:meanfield}).
+
+\subsection{Prior work and what is new}
+Upper bounds above the window are due to Borgs, Chayes, van der Hofstad, Slade and Spencer~\cite[Theorem~1.4]{BCHSS05a}, \cite[Theorem~1.7]{BCHSS05b}, see~\cite[Theorem~13.11]{HvdH17}: $\E_p|C_1|\le21\varepsilon V+7V^{2/3}$ at $p=p_c(\T;\lambda)+\varepsilon\Omega^{-1}$, $\Omega$ the degree. The lower bound $|C_1|\gtrsim\varepsilon V$ above the window is what~\cite[p.~168]{HvdH17} identifies as missing. Heydenreich and van der Hofstad proved that $p_c(\Z^d)$ lies in the window, $|q_n-p_0|=O(V^{-1/3})$~\cite{HH07}, \cite[Theorem~2.1]{HH11} (one side is~\cite[Exercise~13.9]{HvdH17}), see also~\cite{HMS23}; Blanc-Renaudie and Nachmias located it precisely~\cite[Theorem~1.4]{BN25} and identified the scaling limit in the window~\cite[Theorem~1.1]{BN25}. From this they derived~\eqref{eq:OP} in the additive variable $h=p-p_c(\Z^d)$ for $hV^{1/3}\to\infty$ sufficiently slowly, with $|C_1|/(hV)\to2/(\mathsf A_1\mathsf A_2)$ and $|C_j|\sim2\mathsf A_1^2\mathsf A_2\log(h^3V)/h^2$ for $j\ge2$~\cite[Corollary~1.3]{BN25}; they record that the statement for all sequences is open~\cite[Remark~1.12]{BN25}. On the hypercube $\{0,1\}^m$ the analogue of~\eqref{eq:OP} is a theorem of van der Hofstad and Nachmias, with $c=2$ in the relative variable~\cite[Theorem~1.1]{HN17}, as for the Erd\H{o}s--R\'enyi graph~\cite{Bol84,Luc90}. At fixed $p>p_c$, Easo shows that $\|K_1\|=|C_1|/V$ converges to $\theta(p)$ on finite transitive graphs converging locally to an infinite one, in conjunction with a companion paper of Easo and Hutchcroft that is in preparation~\cite[\S1.4, discussion after Theorem~1.1]{Eas25}. For $\Z^d$ boxes the corresponding statement is classical~\cite{GM90,Pis96,PP96}, and local uniqueness of large clusters holds on all transitive graphs of polynomial growth~\cite[Proposition~1.3]{CMT24}. On the infinite lattice, $\theta(p_c)=0$ and $\theta(p)\asymp p-p_c$ as $p\downarrow p_c$ in high dimensions~\cite{HS90,BA91,FH17}, see~\cite[\S1.3]{GHL26}, and $\theta$ is analytic on $(p_c,1]$~\cite{GP23,MP25}. Whether $\theta$ is right-differentiable at $p_c$ in high dimensions is open.
+
+What is new here is the following. Theorem~\ref{thm:main} shows that the conjectured law forces $\theta(p_c)=0$ and right-differentiability of $\theta$ at $p_c$, with $c=p_c\theta'_+(p_c)$, so that the last sentence of Open Problem~13.2 fails as written in every dimension (Corollary~\ref{cor:constant}). Theorem~\ref{thm:outer} gives the converse in an outer range: there, the second limit in~\eqref{eq:OP} holds, and the first holds exactly when $\theta(p_c)=0$ and $\theta'_+(p_c)$ exists. Corollary~\ref{cor:BN} combines these with~\cite[Corollary~1.3]{BN25}: the inner-range constant $2/(\mathsf A_1\mathsf A_2)$ of Blanc-Renaudie and Nachmias, converted to the relative variable, becomes $2p_c/(\mathsf A_1\mathsf A_2)$, and Open Problem~13.2 is equivalent to $\theta'_+(p_c)=2/(\mathsf A_1\mathsf A_2)$ together with~\eqref{eq:OP} in an intermediate range. The input at fixed $p$ (Proposition~\ref{prop:fixedp}) is derived in a few lines from~\cite[Proposition~1.3]{CMT24}, for nearest-neighbour and spread-out tori in every $d\ge2$, and replaces the use of the in-preparation companion of~\cite{Eas25}. The inner-range law itself and the location of the window are due to Blanc-Renaudie and Nachmias and to Heydenreich and van der Hofstad.
+
+\section{Preliminaries}
+
+We use the standard monotone coupling: $(U_e)$ are independent uniform random variables on $[0,1]$ indexed by the edges, and $\omega_p=\{e:U_e\le p\}$ has law $\Pb_p$ for every $p$ simultaneously. Graph distance is denoted $\operatorname{dist}$, $B_r(x)$ is the ball of radius $r$ (in $G$ or in $\T_n$), $S_r(x)=\{y:\operatorname{dist}(x,y)=r\}$, and $|B_r|$ is the size of a ball in $G$. For $R\ge1$ put $\theta_R(p)=\Pb_p(o\leftrightarrow S_R(o))$ on $G$. Since $\operatorname{dist}(x,y)\le r$ implies $\|x-y\|_\infty\le r\ell$, we have $|B_r|\le(2r\ell+1)^d$.
+
+\begin{lemma}\label{lem:local}
+Let $R\ge0$ and $n>(2R+3)\ell$, and let $\pi:\Z^d\to\T_n$ be the projection. For every $x\in\Z^d$ and $r\le R+1$, $\pi$ maps $B_r(x)$ bijectively onto $B_r(\pi x)$, and it is an isomorphism from the subgraph of $G$ induced by $B_{R+1}(x)$ onto the subgraph of $\T_n$ induced by $B_{R+1}(\pi x)$. Consequently every event determined by the edges with both endpoints in $B_{R+1}(x)$ has the same probability on $G$ and, after projection, on $\T_n$.
+\end{lemma}
+
+\begin{proof}
+For $y,z\in B_{R+1}(x)$, $\|y-z\|_\infty\le(2R+2)\ell<n$, so $\pi$ is injective there. It is a graph homomorphism, so $\pi(B_r(x))\subseteq B_r(\pi x)$; conversely a path of length at most $r$ in $\T_n$ from $\pi x$ lifts step by step (the edge $\{\bar u,\bar u+\bar e\}$ lifts to $\{u,u+e\}$) to a path in $G$ from $x$, so $\pi(B_r(x))=B_r(\pi x)$. If $y,z\in B_{R+1}(x)$ and $\{\pi y,\pi z\}$ is an edge of $\T_n$, then $\pi z-\pi y=\pi e$ for some $e\in\cN$, so $z-y-e\in n\Z^d$ and $\|z-y-e\|_\infty\le(2R+3)\ell<n$; hence $z-y=e$ and $\{y,z\}$ is an edge of $G$.
+\end{proof}
+
+\begin{lemma}\label{lem:theta}
+Each $\theta_R$ is a continuous nondecreasing function of $p$, and $\theta_R\downarrow\theta$ pointwise as $R\to\infty$. The function $\theta$ is right-continuous on $[0,1]$ and continuous on $(p_0,1]$.
+\end{lemma}
+
+\begin{proof}
+The event $\{o\leftrightarrow S_R(o)\}$ is increasing and determined by the finitely many edges with both endpoints in $B_R(o)$: the initial segment of an open path from $o$ up to its first visit to $S_R(o)$ stays in $B_R(o)$. So $\theta_R$ is a nondecreasing polynomial. These events decrease in $R$ to $\{o\leftrightarrow\infty\}$ because $G$ is locally finite. Hence $\theta=\inf_R\theta_R$ is upper semicontinuous and nondecreasing, so it is right-continuous.
+
+Left-continuity at $p\in(p_0,1]$ is the argument of van den Berg and Keane~\cite{vdBK84}. Fix $p'\in(p_0,p)$. Almost surely $\omega_{p'}$ has an infinite cluster $I'$, and by the theorem of Burton and Keane~\cite{BK89} ($G$ is amenable and transitive) $\omega_p$ has at most one infinite cluster. On $\{o\leftrightarrow\infty\text{ in }\omega_p\}$ the infinite cluster of $\omega_p$ contains $o$ and $I'$, so there is a finite $\omega_p$-open path $\gamma$ from $o$ to $I'$. Almost surely $U_e<p$ for every $e\in\gamma$, so $\gamma$ is $\omega_{p''}$-open for $p''=\max(p',\max_{e\in\gamma}U_e)<p$, and then $o\leftrightarrow\infty$ in $\omega_{p''}$. Thus $\{o\leftrightarrow\infty\text{ in }\omega_p\}=\bigcup_{p''<p}\{o\leftrightarrow\infty\text{ in }\omega_{p''}\}$ up to a null set, and $\theta(p)=\lim_{p''\uparrow p}\theta(p'')$.
+\end{proof}
+
+For $x\in\T_n$ let $E_x(R)=\{x\leftrightarrow S_R(x)\}$ and $N_R=\sum_{x\in\T_n}\mathbf 1_{E_x(R)}$.
+
+\begin{lemma}\label{lem:count}
+Let $R\ge1$ and $n>(2R+3)\ell$.
+\begin{enumerate}
+\item[(a)] $\Pb_p(E_x(R))=\theta_R(p)$, so $\E_pN_R=V\theta_R(p)$, and $\Var_p(N_R)\le V|B_{2R}|$.
+\item[(b)] $N_R$ is a nondecreasing function of the configuration.
+\item[(c)] Every cluster $C$ of $\T_n$ with $|C|>|B_{R-1}|$ is contained in $\{x:E_x(R)\}$. Hence $|C_1|\le\max(|B_{R-1}|,N_R)$, and if $|C_2|>|B_{R-1}|$ then $|C_1|+|C_2|\le N_R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:theta}, $E_x(R)$ is increasing and determined by the edges with both endpoints in $B_R(x)$; (a) for the mean and (b) follow, using Lemma~\ref{lem:local}. If $\operatorname{dist}(x,y)>2R$, the balls $B_R(x)$ and $B_R(y)$ are disjoint, so $E_x(R)$ and $E_y(R)$ are independent; each $x$ has at most $|B_{2R}|$ vertices $y$ with $\operatorname{dist}(x,y)\le2R$ (the projection maps $B_{2R}$ onto the ball of radius $2R$ in $\T_n$, as in the proof of Lemma~\ref{lem:local}), and each covariance is at most $1$, which gives the variance bound. For (c), if $x\in C$ and $|C|>|B_{R-1}|=|B_{R-1}(x)|$, then $C$ contains a vertex $y$ with $\operatorname{dist}(x,y)\ge R$, and an open path from $x$ to $y$ passes through $S_R(x)$, because the distance from $x$ changes by at most one along each step.
+\end{proof}
+
+The next proposition is the density input at fixed $p$. We derive it from the local uniqueness theorem of Contreras, Martineau and Tassion. Let $U_x(a,b)$ be the event that at most one cluster of the configuration restricted to $B_b(x)$ intersects both $B_a(x)$ and the set of vertices of $B_b(x)$ that have a neighbour outside $B_b(x)$. By~\cite[Proposition~1.3]{CMT24}, applied to $G$, which is a transitive graph of polynomial growth with growth exponent $d\ge2$: for every $p>p_0$, for all large $m$,
+\begin{equation}\label{eq:CMT}
+ \Pb_p\big(B_{m/10}(o)\leftrightarrow\partial B_m(o),\ U_o(m/5,m/2)\big)\ge1-e^{-\sqrt m},
+\end{equation}
+where $\partial B_m$ denotes the set of edges with exactly one endpoint in $B_m$. On the event in~\eqref{eq:CMT} there is an open path from $B_{m/10}(o)$ to a vertex at distance greater than $m-1$ from $o$, and the event is determined by the edges with both endpoints in $B_{m+1}(o)$.
+
+\begin{proposition}\label{prop:fixedp}
+Let $d\ge2$, consider the nearest-neighbour or a spread-out torus, and fix $p\in(p_0,1)$. Then $|C_1|/V\to\theta(p)$ and $|C_2|/V\to0$ in $\Pb_p$-probability as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $m=m_n=\lceil(\log n)^3\rceil$ and $R=\lfloor m/2\rfloor+1$, and take $n$ so large that~\eqref{eq:CMT} holds for $m$, that $m\ge10$, and that $n>(2m+3)\ell$. For $x\in\T_n$ let $A_x$ be the event in~\eqref{eq:CMT} centred at $x$. By Lemma~\ref{lem:local} and a union bound, the event $A=\bigcap_xA_x$ satisfies $\Pb_p(A^c)\le n^de^{-(\log n)^{3/2}}\to0$.
+
+On $A$, choose for every $x$ an open path $\gamma_x$ from $B_{m/10}(x)$ to a vertex at distance greater than $m-1$ from $x$. Let $x,x'$ be neighbours. The path $\gamma_{x'}$ starts at distance at most $m/10+1\le m/5$ from $x$ and reaches distance greater than $m-2>m/2$ from $x$. Its initial segment, up to the last vertex before it first leaves $B_{m/2}(x)$, is therefore an open path inside $B_{m/2}(x)$ joining $B_{m/5}(x)$ to a vertex of $B_{m/2}(x)$ with a neighbour outside. The same holds for $\gamma_x$. By $U_x(m/5,m/2)$ the two segments lie in one cluster of $B_{m/2}(x)$, so $\gamma_x$ and $\gamma_{x'}$ lie in one cluster of $\T_n$. Since $\T_n$ is connected, all the paths $\gamma_x$ lie in a single cluster $C^*$. If $E_y(R)$ occurs, an open path from $y$ to $S_R(y)$ leaves $B_{m/2}(y)$ because $R>m/2$; the same argument at the centre $y$ joins $y$ to $\gamma_y$, so $y\in C^*$. By Lemma~\ref{lem:count}(c), every cluster with more than $|B_{R-1}|$ vertices is contained in $\{y:E_y(R)\}\subseteq C^*$, hence equals $C^*$. Therefore, on $A$,
+\[
+ |C_2|\le|B_{R-1}|,\qquad \big||C_1|-N_R\big|\le|B_{R-1}|:
+\]
+if $|C_1|>|B_{R-1}|$ then $C_1=C^*\supseteq\{y:E_y(R)\}$ and $|C_1|\le N_R$ by Lemma~\ref{lem:count}(c), so $|C_1|=N_R$; otherwise $N_R\le|C^*|\le|C_1|\le|B_{R-1}|$.
+
+By Lemma~\ref{lem:count}(a) and Chebyshev's inequality, $N_R/V-\theta_R(p)\to0$ in probability, since $|B_{2R}|/V\le(4R\ell+1)^d/n^d\to0$. Also $\theta_R(p)\to\theta(p)$ because $R\to\infty$ (Lemma~\ref{lem:theta}), and $|B_{R-1}|/V\to0$. The two claims follow.
+\end{proof}
+
+\begin{remark}
+For the nearest-neighbour lattice the same conclusion can also be derived from the classical renormalisation estimates of Pisztora~\cite[Theorem~3.1]{Pis96} ($d\ge3$, with the slab theorem of Grimmett and Marstrand~\cite{GM90}) and Penrose and Pisztora~\cite[Theorem~5]{PP96} ($d=2$), in the form quoted by Barlow~\cite[Lemma~2.8(a)]{Bar04}: the cubes of side $\lceil K\log n\rceil$ then play the role of the balls of radius $m$ above. Proposition~\ref{prop:fixedp} is the statement that Easo derives for general locally convergent sequences of finite transitive graphs from~\cite[Theorem~1.1]{Eas25} together with the companion paper in preparation.
+\end{remark}
+
+\begin{lemma}\label{lem:qn}
+In the setting of Proposition~\ref{prop:fixedp}, $q_n\to p_0$ for every fixed $\lambda>0$.
+\end{lemma}
+
+\begin{proof}
+Let $p<p_0$. The cluster of a vertex in the quotient $\T_n=G/n\Z^d$ is stochastically dominated by the cluster of a vertex in $G$~\cite[proof of Theorem~1]{BS96} (stated there for site percolation), \cite[Proposition~13.7 and its proof]{HvdH17}, so $\chi_{\T}(p)\le\chi_{\Z}(p)$, and $\chi_{\Z}(p)<\infty$~\cite{AB87}, \cite[Theorem~1.1(2)]{DCT16}. For large $n$, $\chi_{\T}(p)<\lambda V^{1/3}=\chi_{\T}(q_n)$, so $q_n>p$. Let $p>p_0$. By transitivity, $\chi_{\T}(p)=V^{-1}\E_p\sum_x|C(x)|=V^{-1}\E_p\sum_C|C|^2\ge V^{-1}\E_p|C_1|^2$. By Proposition~\ref{prop:fixedp}, $\Pb_p(|C_1|\ge\theta(p)V/2)\to1$, so $\chi_{\T}(p)\ge\theta(p)^2V/8>\lambda V^{1/3}$ for large $n$, and $q_n<p$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:constant}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $(h_j)_{j\ge1}$ be any sequence with $h_j>0$, $h_j\to0$ and $p_0+h_j<1$. Choose $n_1<n_2<\cdots$ such that for every $j$:
+\begin{enumerate}
+\item[(i)] $|q_{n_j}-p_0|\le h_j/(j+1)$ and $q_{n_j}\ge p_0/2$;
+\item[(ii)] $h_jn_j^{d/3}\ge j$;
+\item[(iii)] $\Pb_{p_0+h_j}\big(\big||C_1|/V-\theta(p_0+h_j)\big|>h_j/j\big)\le1/j$ on $\T_{n_j}$;
+\item[(iv)] $a_{n_j}\le h_j/2$.
+\end{enumerate}
+This is possible by Lemma~\ref{lem:qn} for (i), trivially for (ii), by Proposition~\ref{prop:fixedp} at the fixed parameter $p_0+h_j>p_0$ for (iii), and since $a_n\to0$ for (iv). Put $I=\{n_j\}$, write $q=q_{n_j}$ and set
+\[
+ \varepsilon_{n_j}=\frac{p_0+h_j}{q}-1=\frac{h_j-(q-p_0)}{q},\qquad\text{so that}\qquad q(1+\varepsilon_{n_j})=p_0+h_j .
+\]
+By (i), $\frac{j}{j+1}\frac{h_j}{q}\le\varepsilon_{n_j}\le\frac{j+2}{j+1}\frac{h_j}{q}$. Since $q\le p_0+h_j<1$ and $q\ge p_0/2$, this gives $\varepsilon_{n_j}\ge h_j/2\ge a_{n_j}$ by (iv), $\varepsilon_{n_j}\le3h_j/p_0\to0$, and, by (ii), $\varepsilon_{n_j}V^{1/3}\ge\frac{j}{j+1}h_jn_j^{d/3}\ge j^2/(j+1)\to\infty$. Moreover $\varepsilon_{n_j}/h_j=(1-(q-p_0)/h_j)/q\to1/p_0$. So $(\varepsilon_n)_{n\in I}$ is admissible with $\varepsilon_n\ge a_n$.
+
+Let $X_j=|C_1|/V$ under $\Pb_{p_0+h_j}$ on $\T_{n_j}$. By hypothesis $X_j/\varepsilon_{n_j}\to c$ in probability, hence $X_j/h_j\to c/p_0$ in probability. By (iii), $\Pb(|X_j/h_j-\theta(p_0+h_j)/h_j|>1/j)\le1/j$. For $\eta>0$ and $j>1/\eta$,
+\[
+ \mathbf 1\Big\{\Big|\frac{\theta(p_0+h_j)}{h_j}-\frac{c}{p_0}\Big|>2\eta\Big\}\le\Pb\Big(\Big|\frac{X_j}{h_j}-\frac c{p_0}\Big|>\eta\Big)+\frac1j\longrightarrow0,
+\]
+and the left side is $0$ or $1$, so it vanishes for large $j$. Hence $\theta(p_0+h_j)/h_j\to c/p_0$. As $(h_j)$ was arbitrary, $\lim_{h\downarrow0}\theta(p_0+h)/h=c/p_0$. In particular $\theta(p_0+h)\to0$, so $\theta(p_0)=0$ by right-continuity (Lemma~\ref{lem:theta}), and $\theta'_+(p_0)=\lim_{h\downarrow0}(\theta(p_0+h)-\theta(p_0))/h=c/p_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:constant}]
+By Theorem~\ref{thm:main}, $c=p_0\theta'_+(p_0)$. Bond percolation with parameter $p$ is the model of~\cite{DCT16} with coupling constants $J_{x,y}=\mathbf 1\{y-x\in\cN\}$ and $p=1-e^{-\beta}$. Item~1 of~\cite[Theorem~1.1]{DCT16} gives $\theta(p)\ge(\beta-\beta_c)/\beta$ for $\beta>\beta_c$, that is,
+\[
+ \theta(p_0+h)\ \ge\ \frac{\log\frac{1-p_0}{1-p_0-h}}{\log\frac1{1-p_0-h}},\qquad\text{so}\qquad \theta'_+(p_0)\ge\frac{1}{(1-p_0)\log\frac1{1-p_0}} .
+\]
+Since $\log\frac1{1-x}=\sum_{k\ge1}x^k/k\le\sum_{k\ge1}x^k=\frac{x}{1-x}$ for $0<x<1$, we get $c\ge p_0/((1-p_0)\log\frac1{1-p_0})\ge1$. Finally $\theta'_+(p_0)=c/p_0>c$ because $0<p_0<1$ and $c>0$. The last sentence of the corollary is the chain rule: $\frac{d}{d\varepsilon}\theta(p_0(1+\varepsilon))|_{\varepsilon=0^+}=p_0\theta'_+(p_0)$.
+\end{proof}
+
+\begin{remark}\label{rem:quantifiers}
+Suppose only that for every admissible family with $\varepsilon_n\ge a_n$ the ratio $|C_1|/(\varepsilon_nV)$ converges in probability to some constant, possibly depending on the family. Then the constant is the same for all families. Indeed, if families on $I$ and $I'$ had limits $c\ne c'$, choose $j_1<j_1'<j_2<j_2'<\cdots$ with $j_k\in I$ and $j_k'\in I'$. The family on $\{j_k\}\cup\{j_k'\}$ that takes the values of the first family on $\{j_k\}$ and of the second on $\{j_k'\}$ is admissible with $\varepsilon_n\ge a_n$, and its ratio has no limit. So Theorem~\ref{thm:main} applies to the reading ``there exists $c>0$'' of~\eqref{eq:OP} as well.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:outer}}
+
+\begin{proof}
+Put $\delta_0=(1-p_0)/2$ and fix $k_0$ with $2^{-k_0}<\delta_0$. For $k\ge k_0$ let $J_k=[p_0+2^{-k},p_0+\delta_0]$ and $\eta_k=2^{-k}/k$.
+
+\emph{Step 1: for every $k\ge k_0$ there is $n_k$ such that for all $n\ge n_k$ and all $p\in J_k$,}
+\begin{equation}\label{eq:uniform}
+ \Pb_p\Big(\Big|\frac{|C_1|}V-\theta(p)\Big|>3\eta_k\ \text{ or }\ \frac{|C_2|}V>5\eta_k\Big)\le\frac1k .
+\end{equation}
+By Lemma~\ref{lem:theta}, $\theta$ and the $\theta_R$ are continuous on the compact interval $J_k\subset(p_0,1]$ and $\theta_R\downarrow\theta$. By Dini's theorem there is $R=R_k$ with $0\le\theta_R-\theta\le\eta_k$ on $J_k$. By uniform continuity there are $p_0+2^{-k}=t_0<t_1<\dots<t_M=p_0+\delta_0$ with $\theta(t_{i+1})-\theta(t_i)\le\eta_k$ and $\theta_R(t_{i+1})-\theta_R(t_i)\le\eta_k$ for all $i$. By Proposition~\ref{prop:fixedp} at the finitely many parameters $t_i$, and by Lemma~\ref{lem:count}(a) with Chebyshev's inequality ($R$ is fixed), there is $n_k$ such that for $n\ge n_k$ we have $n>(2R+3)\ell$, $|B_R|/V\le\eta_k$, and for every $i$
+\[
+ \Pb_{t_i}\big(|C_1|/V<\theta(t_i)-\eta_k\big)+\Pb_{t_i}\big(N_R/V>\theta_R(t_i)+\eta_k\big)\le\frac1{k(M+1)} .
+\]
+Let $p\in J_k$ and $t_i\le p\le t_{i+1}$. In the monotone coupling every cluster of $\omega_{t_i}$ is contained in a cluster of $\omega_p$, and $N_R$ is nondecreasing (Lemma~\ref{lem:count}(b)). So, outside an event of probability at most $1/k$,
+\begin{align*}
+ \frac{|C_1(\omega_p)|}V&\ge\frac{|C_1(\omega_{t_i})|}V\ge\theta(t_i)-\eta_k\ge\theta(p)-2\eta_k,\\
+ \frac{N_R(\omega_p)}V&\le\frac{N_R(\omega_{t_{i+1}})}V\le\theta_R(t_{i+1})+\eta_k\le\theta_R(p)+2\eta_k\le\theta(p)+3\eta_k .
+\end{align*}
+By Lemma~\ref{lem:count}(c), $|C_1|/V\le\max(|B_{R-1}|/V,N_R/V)\le\theta(p)+3\eta_k$. If $|C_2|>|B_{R-1}|$, then $|C_2|/V\le(N_R-|C_1|)/V\le5\eta_k$; otherwise $|C_2|/V\le|B_{R-1}|/V\le\eta_k$. This proves~\eqref{eq:uniform}.
+
+\emph{Step 2: the threshold.} We may take $n_{k_0}<n_{k_0+1}<\cdots$. For $n\ge n_{k_0}$ let $k(n)=\max\{k\ge k_0:n_k\le n\}$, so $k(n)\to\infty$, and put
+\[
+ a_n=\max\big(2^{-k(n)/2},\ |q_n-p_0|^{1/2},\ V^{-1/6}\big),
+\]
+and $a_n=1$ for $n<n_{k_0}$. Then $a_n\to0$ by Lemma~\ref{lem:qn}. Let $(\varepsilon_n)_{n\in I}$ be admissible with $\varepsilon_n\ge a_n$, and put $h_n=p_n-p_0=q_n\varepsilon_n+(q_n-p_0)$. For large $n\in I$ we have $q_n\ge p_0/2$, $\varepsilon_n\le p_0/4$, $2^{k(n)/2}\ge4/p_0$ and $|q_n-p_0|\le a_n^2\le\varepsilon_n^2$. Hence
+\[
+ h_n\ge\tfrac{p_0}2\varepsilon_n-\varepsilon_n^2\ge\tfrac{p_0}4\varepsilon_n\ge\tfrac{p_0}42^{-k(n)/2}\ge2^{-k(n)},\qquad h_n\le\varepsilon_n+\varepsilon_n^2\le\delta_0,
+\]
+so $p_n\in J_{k(n)}$ and $n\ge n_{k(n)}$. By~\eqref{eq:uniform} with $k=k(n)$,
+\[
+ \Pb_{p_n}\Big(\Big|\frac{|C_1|}V-\theta(p_n)\Big|>3\eta_{k(n)}\ \text{ or }\ \frac{|C_2|}V>5\eta_{k(n)}\Big)\le\frac1{k(n)}\to0,
+\]
+and $\eta_{k(n)}/\varepsilon_n\le2^{-k(n)/2}/k(n)\to0$. This proves the two limits.
+
+\emph{Step 3: the equivalence.} The second limit in~\eqref{eq:OP} is part of what was just proved. If (i) holds, Theorem~\ref{thm:main} with this sequence $a_n$ gives (ii) and $c=p_0\theta'_+(p_0)$. Conversely, assume (ii). For an admissible family with $\varepsilon_n\ge a_n$, $h_n/\varepsilon_n=q_n+(q_n-p_0)/\varepsilon_n\to p_0$ because $|q_n-p_0|/\varepsilon_n\le\varepsilon_n$. Hence $\theta(p_n)/\varepsilon_n=(\theta(p_0+h_n)/h_n)(h_n/\varepsilon_n)\to p_0\theta'_+(p_0)$, and the first limit proved above gives $|C_1|/(\varepsilon_nV)\to p_0\theta'_+(p_0)$ in probability.
+\end{proof}
+
+The sequence $a_n$ comes from a compactness argument and is not explicit; any larger sequence tending to $0$ also satisfies Theorem~\ref{thm:outer}.
+
+\begin{remark}\label{rem:second}
+At fixed $p\in(p_0,1)$ the second largest cluster exceeds $\log V$ by a power. Let $\Lambda_s=\{0,\dots,s-1\}^d$. At most $Ks^{d-1}$ edges of $G$ have exactly one endpoint in $\Lambda_s$, with $K=2d\ell|\cN|$. Let $F_s$ be the event that all of them are closed, and $H_s$ the event that the configuration restricted to the edges with both endpoints in $\Lambda_s$ has a cluster with at least $\theta(p)s^d/4$ vertices. The two events depend on disjoint sets of edges, so $\Pb_p(F_s\cap H_s)\ge(1-p)^{Ks^{d-1}}\Pb_p(H_s)$. Moreover $\Pb_p(H_s)\ge\frac12$ for $s\ge s_0(p)$: the proof of Proposition~\ref{prop:fixedp}, with $m=\lceil(\log s)^3\rceil$ and the centres $x$ restricted to the points of $\Lambda_s$ at $\ell_\infty$-distance more than $(m+1)\ell$ from $\Z^d\setminus\Lambda_s$ (a box, connected in $G$, with $(1-o(1))s^d$ points), produces with high probability a single cluster of the restricted configuration that contains every such $x$ with $E_x(R)$, and by Chebyshev's inequality as in Lemma~\ref{lem:count}(a) there are at least $\theta(p)s^d/4$ of them with high probability.
+
+In $\T_n$ place $M\ge\lfloor n/(s+\ell+1)\rfloor^d$ translates of $\Lambda_s$ at mutual $\ell_\infty$-distance greater than $\ell$. The corresponding events $F_s\cap H_s$ depend on disjoint sets of edges, hence are independent, and on each of them the translate contains a cluster of $\T_n$ with at least $\theta(p)s^d/4$ vertices. Take $s=\lfloor(\log V/(4K\log\frac1{1-p}))^{1/(d-1)}\rfloor$. Then $(1-p)^{Ks^{d-1}}\ge V^{-1/4}$, and the probability that no translate succeeds is at most $\exp(-MV^{-1/4}/2)\to0$, because $M\ge c'V/s^d$ for a constant $c'>0$. With high probability $|C_1|\ge\theta(p)V/2>s^d$ (Proposition~\ref{prop:fixedp}), so the cluster found is not $C_1$, and
+\[
+ |C_2|\ge\tfrac14\theta(p)s^d\ge c(p)(\log V)^{d/(d-1)}\qquad\text{with high probability},
+\]
+for a constant $c(p)>0$. Now let $h_j\downarrow0$ and choose $n_j$ as in the proof of Theorem~\ref{thm:main}, and in addition so large that on $\T_{n_j}$ this bound holds at $p_0+h_j$ with probability at least $1-1/j$ and that $c(p_0+h_j)h_j^2(\log V)^{1/(d-1)}\ge4j$ for $V=n_j^d$. The resulting family is admissible, $\varepsilon_{n_j}\ge h_j/2$ and $0<\log(\varepsilon_{n_j}^3V)\le\log V$, so $\varepsilon_{n_j}^2|C_2|/\log(\varepsilon_{n_j}^3V)\ge j$ with probability at least $1-1/j$. Hence the asymptotic $|C_2|\sim2\mathsf A_1^2\mathsf A_2\log(\varepsilon^3V)/(p_c\varepsilon)^2$ does not hold for every admissible family. Heuristically, with $\theta(p)\asymp\varepsilon$ the same construction gives $|C_2|\gg\varepsilon^{-2}\log V$ as long as $\varepsilon\gg(\log V)^{-1/(3(d-1))}$. The probability $\frac12(1-p)^{Ks^{d-1}}$ used above is of the form $e^{-O(k^{(d-1)/d})}$ in the cluster size $k=\theta(p)s^d/4$; at fixed $p$ the tail of finite clusters on $\Z^d$ is bounded above by an expression of the same form~\cite{DERST26}.
+\end{remark}
+
+\section{The inner range: proof of Corollary~\ref{cor:BN}}
+
+The definition~\eqref{eq:qn} and the normalisation of~\cite{BN25} differ. There, $p_c(\lambda)$ is the solution of
+\[
+ \E_p|C(v)|=\mathsf A_2^{-2/3}\kappa(\lambda)V^{1/3}
+\]
+\cite[(1.2)]{BN25}, where $\kappa:\mathbb R\to(0,\infty)$ is an increasing continuous bijection. Hence $q_n=p_c(\T_n;\lambda)$ equals the parameter $p_c(\lambda')$ of~\cite{BN25} with $\lambda'=\kappa^{-1}(\mathsf A_2^{2/3}\lambda)$, and~\cite[Theorem~1.4]{BN25} (or~\cite[Theorem~2.1]{HH11}) gives $K<\infty$ with $|q_n-p_0|\le KV^{-1/3}$. Corollary~1.3 of~\cite{BN25} is stated for $p=p_c(\Z^d)+h_n$ with $h_nV^{1/3}\to\infty$ sufficiently slowly; its proof~\cite[\S2.3]{BN25} provides $b'_n\to\infty$ (in the notation of~\cite[\S2.3]{BN25}, where $p=p_c(\Z^d)+\mathsf A_1\mathsf A_2^{2/3}\lambda V^{-1/3}$, take $b'_n=\mathsf A_1\mathsf A_2^{2/3}b''_n$ with $b''_n\to\infty$ chosen so that $\sup_{\lambda\in[0,b''_n]}d_P(\mathsf A_2^{1/3}V^{-2/3}|\mathcal C^{\T}_{j,\lambda,n}|,\mathbf L_{j,\lambda})\le(b''_n)^{-4}$ for all $j\le b''_n$, and likewise for the Erd\H{o}s--R\'enyi comparison; the rest of~\cite[\S2.3]{BN25} then applies verbatim to every $\lambda_n=h_nV^{1/3}/(\mathsf A_1\mathsf A_2^{2/3})\le b''_n$ with $\lambda_n\to\infty$) such that, for every sequence with $h_nV^{1/3}\to\infty$ and $h_nV^{1/3}\le b'_n$,
+\begin{equation}\label{eq:BN}
+ \frac{\mathsf A_1\mathsf A_2|C_1|}{2h_nV}\xrightarrow{\ \Pb\ }1,\qquad \frac{h_n^2|C_j|}{2\mathsf A_1^2\mathsf A_2\log(h_n^3V)}\xrightarrow{\ \Pb\ }1\quad(j\ge2).
+\end{equation}
+Decreasing $b'_n$ keeps this property, so we may assume $b'_n\le\log n$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:BN}]
+(a) Put $b_n=b'_n/2$. Let $(\varepsilon_n)_{n\in I}$ be admissible with $\varepsilon_nV^{1/3}\le b_n$, and let $h_n=q_n(1+\varepsilon_n)-p_0=q_n\varepsilon_n+(q_n-p_0)$ for $n\in I$. Then $h_nV^{1/3}\ge q_n\varepsilon_nV^{1/3}-K\to\infty$ and $h_nV^{1/3}\le\varepsilon_nV^{1/3}+K\le b'_n$ for large $n$. Extend $h_n$ to $n\notin I$ by $h_n=b'_nV^{-1/3}$; then~\eqref{eq:BN} applies, and we restrict it to $I$. Since $|q_n-p_0|/\varepsilon_n\le K/(\varepsilon_nV^{1/3})\to0$, we have $h_n/\varepsilon_n\to p_0$. Therefore $|C_1|/(\varepsilon_nV)=(|C_1|/(h_nV))(h_n/\varepsilon_n)\to2p_0/(\mathsf A_1\mathsf A_2)$, and
+\[
+ \frac{|C_2|}{\varepsilon_nV}=\frac{h_n^2|C_2|}{2\mathsf A_1^2\mathsf A_2\log(h_n^3V)}\cdot\frac{2\mathsf A_1^2\mathsf A_2\log(h_n^3V)}{h_n^3V}\cdot\frac{h_n}{\varepsilon_n}\xrightarrow{\ \Pb\ }1\cdot0\cdot p_0=0,
+\]
+because $h_n^3V\to\infty$ and $\log x/x\to0$.
+
+(b) Apply the hypothesis to the admissible family $\varepsilon_n=b_nV^{-1/3}$ and compare with (a): $c=2p_0/(\mathsf A_1\mathsf A_2)$. Theorem~\ref{thm:main} with $a_n\equiv0$ gives $\theta'_+(p_0)=c/p_0=2/(\mathsf A_1\mathsf A_2)$.
+
+(c) If~\eqref{eq:OP} holds with one constant for every admissible family, (b) gives $\theta'_+(p_0)=2/(\mathsf A_1\mathsf A_2)$ and $c=2p_0/(\mathsf A_1\mathsf A_2)$, and the second condition holds trivially. Conversely, assume both conditions. In high dimensions $\theta(p_0)=0$~\cite{HS90,BA91,FH17}, so Theorem~\ref{thm:outer}(ii) holds, and~\eqref{eq:OP} holds with $c=p_0\theta'_+(p_0)=2p_0/(\mathsf A_1\mathsf A_2)$ for admissible families with $\varepsilon_n\ge a_n$. By (a) it also holds for those with $\varepsilon_nV^{1/3}\le b_n$, and by assumption for those in between. An arbitrary admissible family on $I$ splits into the three subfamilies indexed by $\{n\in I:\varepsilon_nV^{1/3}\le b_n\}$, $\{n\in I:\varepsilon_n\ge a_n\}$ and the remaining indices. Each infinite one is admissible, and along each the two ratios converge to $2p_0/(\mathsf A_1\mathsf A_2)$ and $0$. Hence they converge along $I$.
+\end{proof}
+
+\begin{remark}
+In~\cite[Remark~1.12]{BN25}, Corollary~1.3 is paraphrased with $p=p_c(\Z^d)(1+\varepsilon(n))$, while the corollary itself uses $p=p_c(\Z^d)+\varepsilon(n)$. In the relative variable the constant is $2p_c/(\mathsf A_1\mathsf A_2)$, not $2/(\mathsf A_1\mathsf A_2)$; this is the same factor $p_c$ as in Corollary~\ref{cor:constant}.
+\end{remark}
+
+\begin{remark}\label{rem:meanfield}
+For Galton--Watson trees the identity of Corollary~\ref{cor:BN}(b) holds exactly, and in mean-field models the constant in the relative variable is close to $2$ while the derivative in $p$ is of the order of the degree. For the Galton--Watson tree with $\mathrm{Binomial}(N,p)$ offspring, $p_c=1/N$, the survival probability satisfies $\theta'_+(p_c)=2N^2/(N-1)$, the subcritical amplitudes are $\mathsf A_1=1/N$ and $\mathsf A_2=1-1/N$, so $\theta'_+(p_c)=2/(\mathsf A_1\mathsf A_2)$, and $p_c\theta'_+(p_c)=2N/(N-1)\to2$. The program \texttt{code/mean\_field\_constants.py} computes $\theta(p_c+h)/h$ for $h=10^{-4},\dots,10^{-8}$ in $80$-digit arithmetic and extrapolates linearly in $h$, and it computes $\mathsf A_1,\mathsf A_2$ from the exact law of the total progeny at $p=p_c(1-\delta)$, $\delta\in\{0.08,0.04,0.02\}$, with quadratic extrapolation in $\delta$ to $\delta=0$, without using these closed forms. For $N=3,4,14,22,100$ it finds $\theta'_+(p_c)=9.000000$, $10.666667$, $30.153846$, $46.095238$, $202.020202$, equal to $2/(\mathsf A_1\mathsf A_2)$ to six decimals, and $p_c\theta'_+(p_c)=3.000000$, $2.666667$, $2.153846$, $2.095238$, $2.020202$ (output in \texttt{data/mean\_field\_constants.txt}). For the Erd\H{o}s--R\'enyi graph $G(N,(1+\varepsilon)/N)$ the largest component satisfies $|C_1|/(\varepsilon N)\to2$~\cite{Bol84,Luc90}, again the derivative in the relative variable, and on the hypercube $|C_1|/(2\varepsilon2^m)\to1$ at $p=p_c(1+\varepsilon)$~\cite[Theorem~1.1]{HN17}.
+\end{remark}
+
+\section*{Open problems}
+
+The following questions are open. For each we indicate where the arguments above stop.
+
+\begin{enumerate}
+\item \emph{Right-differentiability at $p_c$.} In high dimensions, does $\theta'_+(p_c)=\lim_{h\downarrow0}\theta(p_c+h)/h$ exist? By Theorem~\ref{thm:outer} this is equivalent to the first limit in~\eqref{eq:OP} for all admissible families above some threshold $a_n\to0$. Theorem~\ref{thm:main} only transfers differentiability from the torus law to $\theta$, and the input available on $\Z^d$ is $\theta(p)\asymp p-p_c$~\cite{HS90,BA91}. That estimate comes from differential inequalities whose upper and lower bounds carry different constants, so it gives $0<\liminf\theta(p_c+h)/h\le\limsup\theta(p_c+h)/h<\infty$ and nothing about equality.
+
+\item \emph{The value of the derivative.} In high dimensions, is $\theta'_+(p_c)=2/(\mathsf A_1\mathsf A_2)$, with $\mathsf A_1,\mathsf A_2$ the subcritical amplitudes of~\cite[Theorem~1.5]{BN25}? By Corollary~\ref{cor:BN}(b) this identity is necessary for Open Problem~13.2, and it holds exactly for Galton--Watson trees (Remark~\ref{rem:meanfield}). The proof of Corollary~\ref{cor:BN} stops here because $\mathsf A_1,\mathsf A_2$ are defined by the approach to $p_c$ from below, through $\chi_{\Z}$ and $\E|C(o)|^2$, while $\theta$ is a supercritical quantity. Matching the two sides requires sharp asymptotics above $p_c$ of the kind~\cite[Theorem~1.5]{BN25} provides below $p_c$. Sharp asymptotics of the susceptibility as $p\uparrow p_c$ are also proved in~\cite{BR26}, again from below.
+
+\item \emph{The intermediate range.} Does~\eqref{eq:OP} hold for admissible families with $b_nV^{-1/3}<\varepsilon_n<a_n$? Neither endpoint is explicit. The sequence $b_n$ comes from the compactness argument in~\cite[\S2.3]{BN25}, which upgrades convergence at fixed $\lambda$ in the scaling window to slowly growing $\lambda_n$, so it grows at an unknown rate. The sequence $a_n$ comes from Dini's theorem and the fixed-$p$ input of Proposition~\ref{prop:fixedp}, so it decays at an unknown rate. Blanc-Renaudie announces work on the order of magnitude of the component sizes for $V^{-1/3}\ll\varepsilon\ll(\log V)^{-C}$~\cite[Remark~1.12]{BN25}.
+
+\item \emph{An explicit outer range.} Do the conclusions of Theorem~\ref{thm:outer} hold for every admissible family with $\varepsilon_nn^2\to\infty$? This is the range in which the length $(p-p_c)^{-1/2}$, the thickness at which slabs of $\Z^d$ percolate at $p$ in high dimensions, is smaller than the side of the torus. The proof of Proposition~\ref{prop:fixedp} uses local uniqueness~\eqref{eq:CMT} at the scale $(\log n)^3$ with constants depending on the fixed $p$. Near $p_c$ one would need local uniqueness at the scale $(p-p_c)^{-1/2}$ with bounds uniform in $p-p_c$. In high dimensions such near-critical supercritical estimates are only partly available, for instance the slab thresholds $p_c(\Z^{d-1}\times\{0,\dots,n\})-p_c\asymp n^{-2}$, proved for nearest-neighbour percolation with $d\ge9$ under a two-point function hypothesis that is known for $d\ge11$~\cite[Theorem~1.4 and \S1.1]{GHL26}.
+
+\item \emph{The second component.} For which admissible families does $|C_2|\sim2\mathsf A_1^2\mathsf A_2\log(\varepsilon^3V)/(p_c\varepsilon)^2$ hold? Near the window it holds by~\cite[Corollary~1.3]{BN25} after the change of variables $h\sim p_c\varepsilon$. It fails when $\varepsilon_n\to0$ slowly enough: at fixed $p>p_c$, with high probability some box of side $s\asymp(\log V)^{1/(d-1)}$ has all its outgoing edges closed and contains a cluster of size $\ge\theta(p)s^d/4$, so $|C_2|\ge c(p)(\log V)^{d/(d-1)}$, and a diagonal argument as in the proof of Theorem~\ref{thm:main} produces admissible families with $\varepsilon_n^2|C_2|/\log(\varepsilon_n^3V)\to\infty$ (Remark~\ref{rem:second}). Is there $K$ such that the asymptotic holds for every admissible family with $\varepsilon_n\le(\log V)^{-K}$? In the outer range Theorem~\ref{thm:outer} gives only $|C_2|=o(\varepsilon V)$; a sharp bound needs the tail of finite clusters near $p_c$ uniformly in $p-p_c$ (compare~\cite{DERST26} at fixed $p$).
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The program of Remark~\ref{rem:meanfield} is in the directory \texttt{code/} that accompanies this paper, and its output is in \texttt{data/}. It uses only the Python standard library and runs in under a second.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, the correction $c=p_c\theta'_+(p_c)$, the conversion of the inner-range constant in Corollary~\ref{cor:BN}(a)--(b), and the outer-range claims behind Theorem~\ref{thm:outer} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. That agent also wrote the proofs of Proposition~\ref{prop:fixedp} and Theorem~\ref{thm:outer} in the form given here, the lower bound in Corollary~\ref{cor:constant}, Corollary~\ref{cor:BN}(c) and the programs of the remarks; these parts have not had a separate independent check. No proof assistant was used. The problem is due to Heydenreich and van der Hofstad~\cite{HvdH17}; the inner-range law and the constants $\mathsf A_1,\mathsf A_2$ to Blanc-Renaudie and Nachmias~\cite{BN25}; the location of the window to Heydenreich and van der Hofstad~\cite{HH07,HH11}; the local uniqueness theorem to Contreras, Martineau and Tassion~\cite{CMT24}; the mean-field lower bounds to Duminil-Copin and Tassion~\cite{DCT16,DCT16b}; the domination of torus clusters to Benjamini and Schramm~\cite{BS96}; and the continuity argument to van den Berg and Keane~\cite{vdBK84} with the uniqueness theorem of Burton and Keane~\cite{BK89}. These results are due to them. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AB87}
+M.~Aizenman and D.~J.~Barsky,
+\emph{Sharpness of the phase transition in percolation models},
+Comm.\ Math.\ Phys.\ \textbf{108} (1987), 489--526. \url{https://doi.org/10.1007/BF01212322}
+
+\bibitem{Bar04}
+M.~T.~Barlow,
+\emph{Random walks on supercritical percolation clusters},
+Ann.\ Probab.\ \textbf{32} (2004), 3024--3084. \url{https://doi.org/10.1214/009117904000000748}
+
+\bibitem{BA91}
+D.~J.~Barsky and M.~Aizenman,
+\emph{Percolation critical exponents under the triangle condition},
+Ann.\ Probab.\ \textbf{19} (1991), 1520--1536. \url{https://doi.org/10.1214/aop/1176990221}
+
+\bibitem{BS96}
+I.~Benjamini and O.~Schramm,
+\emph{Percolation beyond $\mathbb Z^d$, many questions and a few answers},
+Electron.\ Comm.\ Probab.\ \textbf{1} (1996), 71--82. \url{https://doi.org/10.1214/ECP.v1-978}
+
+\bibitem{vdBK84}
+J.~van den Berg and M.~Keane,
+\emph{On the continuity of the percolation probability function},
+in: Conference in Modern Analysis and Probability (New Haven, 1982), Contemp.\ Math.\ \textbf{26}, Amer.\ Math.\ Soc., 1984, 61--65. \url{https://doi.org/10.1090/conm/026/737388}
+
+\bibitem{BR26}
+A.~Blanc-Renaudie,
+\emph{Markovian renormalisation for percolation in high-dimension: semi-decidability of mean field behavior},
+preprint, 2026, arXiv:2609.20764v1.
+
+\bibitem{BN25}
+A.~Blanc-Renaudie and A.~Nachmias,
+\emph{Critical percolation on the discrete torus in high dimensions},
+preprint, 2025, arXiv:2512.19672v1.
+
+\bibitem{Bol84}
+B.~Bollob\'as,
+\emph{The evolution of random graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{286} (1984), 257--274. \url{https://doi.org/10.2307/1999405}
+
+\bibitem{BCHSS05a}
+C.~Borgs, J.~T.~Chayes, R.~van der Hofstad, G.~Slade and J.~Spencer,
+\emph{Random subgraphs of finite graphs. I. The scaling window under the triangle condition},
+Random Structures Algorithms \textbf{27} (2005), 137--184. \url{https://doi.org/10.1002/rsa.20051}
+
+\bibitem{BCHSS05b}
+C.~Borgs, J.~T.~Chayes, R.~van der Hofstad, G.~Slade and J.~Spencer,
+\emph{Random subgraphs of finite graphs. II. The lace expansion and the triangle condition},
+Ann.\ Probab.\ \textbf{33} (2005), 1886--1944. \url{https://doi.org/10.1214/009117905000000260}
+
+\bibitem{BK89}
+R.~M.~Burton and M.~Keane,
+\emph{Density and uniqueness in percolation},
+Comm.\ Math.\ Phys.\ \textbf{121} (1989), 501--505. \url{https://doi.org/10.1007/BF01217735}
+
+\bibitem{CMT24}
+D.~Contreras, S.~Martineau and V.~Tassion,
+\emph{Supercritical percolation on graphs of polynomial growth},
+Duke Math.\ J.\ \textbf{173} (2024), 745--806. \url{https://doi.org/10.1215/00127094-2023-0032}
+
+\bibitem{DERST26}
+S.~Diskin, P.~Easo, R.~R.~Radhakrishnan, B.~Sudakov and V.~Tassion,
+\emph{Supercritical sharpness of percolation},
+preprint, 2026, arXiv:2603.03257v1.
+
+\bibitem{DCT16}
+H.~Duminil-Copin and V.~Tassion,
+\emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model},
+Comm.\ Math.\ Phys.\ \textbf{343} (2016), 725--745. \url{https://doi.org/10.1007/s00220-015-2480-z}; correction: Comm.\ Math.\ Phys.\ \textbf{359} (2018), 821--822.
+
+\bibitem{DCT16b}
+H.~Duminil-Copin and V.~Tassion,
+\emph{A new proof of the sharpness of the phase transition for Bernoulli percolation on $\mathbb Z^d$},
+Enseign.\ Math.\ \textbf{62} (2016), 199--206. \url{https://doi.org/10.4171/LEM/62-1/2-12}
+
+\bibitem{Eas25}
+P.~Easo,
+\emph{Sharpness and locality for percolation on finite transitive graphs},
+Geom.\ Funct.\ Anal.\ \textbf{35} (2025), 1526--1586. \url{https://doi.org/10.1007/s00039-025-00726-w}
+
+\bibitem{FH17}
+R.~Fitzner and R.~van der Hofstad,
+\emph{Mean-field behavior for nearest-neighbor percolation in $d>10$},
+Electron.\ J.\ Probab.\ \textbf{22} (2017), 1--65. \url{https://doi.org/10.1214/17-EJP56}
+
+\bibitem{GP23}
+A.~Georgakopoulos and C.~Panagiotis,
+\emph{Analyticity results in Bernoulli percolation},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{288} (2023), no.~1431. \url{https://doi.org/10.1090/memo/1431}
+
+\bibitem{GM90}
+G.~R.~Grimmett and J.~M.~Marstrand,
+\emph{The supercritical phase of percolation is well behaved},
+Proc.\ Roy.\ Soc.\ London Ser.\ A \textbf{430} (1990), 439--457. \url{https://doi.org/10.1098/rspa.1990.0100}
+
+\bibitem{GHL26}
+C.~Gu, T.~Hutchcroft and X.~Li,
+\emph{Diffusivity and metric exponents for slightly supercritical percolation in high dimensions},
+preprint, 2026, arXiv:2611.30115v1.
+
+\bibitem{HS90}
+T.~Hara and G.~Slade,
+\emph{Mean-field critical behaviour for percolation in high dimensions},
+Comm.\ Math.\ Phys.\ \textbf{128} (1990), 333--391. \url{https://doi.org/10.1007/BF02108785}
+
+\bibitem{HH07}
+M.~Heydenreich and R.~van der Hofstad,
+\emph{Random graph asymptotics on high-dimensional tori},
+Comm.\ Math.\ Phys.\ \textbf{270} (2007), 335--358. \url{https://doi.org/10.1007/s00220-006-0152-8}
+
+\bibitem{HH11}
+M.~Heydenreich and R.~van der Hofstad,
+\emph{Random graph asymptotics on high-dimensional tori II: volume, diameter and mixing time},
+Probab.\ Theory Related Fields \textbf{149} (2011), 397--415. \url{https://doi.org/10.1007/s00440-009-0258-y}
+
+\bibitem{HvdH17}
+M.~Heydenreich and R.~van der Hofstad,
+\emph{Progress in High-Dimensional Percolation and Random Graphs},
+CRM Short Courses, Springer, Cham, 2017. \url{https://doi.org/10.1007/978-3-319-62473-0}; author version \url{https://rhofstad.win.tue.nl/survey-high-d-percolation.pdf}.
+
+\bibitem{HN17}
+R.~van der Hofstad and A.~Nachmias,
+\emph{Hypercube percolation},
+J.\ Eur.\ Math.\ Soc.\ \textbf{19} (2017), 725--814. \url{https://doi.org/10.4171/JEMS/679}
+
+\bibitem{HMS23}
+T.~Hutchcroft, E.~Michta and G.~Slade,
+\emph{High-dimensional near-critical percolation and the torus plateau},
+Ann.\ Probab.\ \textbf{51} (2023), 580--625. \url{https://doi.org/10.1214/22-AOP1608}
+
+\bibitem{Kes80}
+H.~Kesten,
+\emph{The critical probability of bond percolation on the square lattice equals $\frac12$},
+Comm.\ Math.\ Phys.\ \textbf{74} (1980), 41--59. \url{https://doi.org/10.1007/BF01197577}
+
+\bibitem{Luc90}
+T.~{\L}uczak,
+\emph{Component behavior near the critical point of the random graph process},
+Random Structures Algorithms \textbf{1} (1990), 287--310. \url{https://doi.org/10.1002/rsa.3240010305}
+
+\bibitem{MP25}
+S.~Martineau and C.~Panagiotis,
+\emph{Percolation on graphs of polynomial growth is local: analyticity, supercritical sharpness, isoperimetry},
+preprint, 2025, arXiv:2511.01851v2.
+
+\bibitem{PP96}
+M.~D.~Penrose and A.~Pisztora,
+\emph{Large deviations for discrete and continuous percolation},
+Adv.\ in Appl.\ Probab.\ \textbf{28} (1996), 29--52. \url{https://doi.org/10.2307/1427912}
+
+\bibitem{Pis96}
+A.~Pisztora,
+\emph{Surface order large deviations for Ising, Potts and percolation models},
+Probab.\ Theory Related Fields \textbf{104} (1996), 427--466. \url{https://doi.org/10.1007/BF01198161}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
